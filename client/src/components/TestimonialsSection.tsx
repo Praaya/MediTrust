@@ -49,15 +49,17 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-muted/30">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col gap-12">
-          <div className="text-center flex flex-col gap-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground" data-testid="text-testimonials-title">
-              Trusted by Healthcare Professionals
+    <section className="py-20 md:py-28 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-muted/50 via-background to-muted/50" />
+      
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
+        <div className="flex flex-col gap-16">
+          <div className="text-center flex flex-col gap-6">
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent" data-testid="text-testimonials-title">
+              Trusted by Healthcare Leaders
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-testimonials-subtitle">
-              Join thousands of doctors, pharmacists, and hospitals improving patient safety
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-testimonials-subtitle">
+              Join thousands of medical professionals transforming prescription safety and efficiency
             </p>
           </div>
 

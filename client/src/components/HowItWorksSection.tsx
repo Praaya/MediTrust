@@ -5,65 +5,72 @@ export default function HowItWorksSection() {
     {
       number: 1,
       icon: Upload,
-      title: "Upload / Scan Prescription",
-      description: "Upload handwritten prescriptions via mobile app, scanner, or direct photo capture.",
+      title: "Capture",
+      description: "Upload prescriptions via mobile app, desktop scanner, or integrated EHR camera system in seconds.",
+      gradient: "from-primary to-primary/80",
     },
     {
       number: 2,
       icon: Brain,
-      title: "AI Reads Medication",
-      description: "Our advanced AI analyzes handwriting and extracts medication names, dosages, and instructions.",
+      title: "Analyze",
+      description: "Deep learning algorithms process handwriting, extracting medication names, dosages, and complex instructions with medical context awareness.",
+      gradient: "from-primary/80 to-secondary",
     },
     {
       number: 3,
       icon: ShieldCheck,
-      title: "LASA Safety Validation",
-      description: "System checks for look-alike sound-alike medications and flags potential safety concerns.",
+      title: "Validate",
+      description: "Multi-layer safety checks detect LASA medications, drug interactions, dosage anomalies, and compliance issues in real-time.",
+      gradient: "from-secondary to-accent",
     },
     {
       number: 4,
       icon: FileCheck,
-      title: "Secure Digital Output",
-      description: "Verified prescription data is securely transmitted to your pharmacy or EHR system.",
+      title: "Deliver",
+      description: "Encrypted prescription data flows seamlessly to your pharmacy management system or patient health record with full audit trail.",
+      gradient: "from-accent to-accent/80",
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col gap-12">
-          <div className="text-center flex flex-col gap-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground" data-testid="text-how-title">
+    <section id="how-it-works" className="py-20 md:py-28 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/30 to-background" />
+      
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
+        <div className="flex flex-col gap-16">
+          <div className="text-center flex flex-col gap-6">
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent" data-testid="text-how-title">
               How It Works
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-how-subtitle">
-              Simple, secure, and efficient prescription digitization in four steps
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-how-subtitle">
+              Enterprise-grade prescription digitization workflow designed for maximum safety and efficiency
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.number}
-                  className="flex flex-col gap-4 items-center text-center relative"
+                  className="flex flex-col gap-6 items-start relative group"
                   data-testid={`step-${step.number}`}
                 >
                   {index < steps.length - 1 && (
-                    <div className="hidden lg:block absolute top-12 left-[60%] w-[80%] h-0.5 bg-border" />
+                    <div className="hidden lg:block absolute top-16 left-[calc(100%_-_1rem)] w-[calc(100%_-_2rem)] h-0.5 bg-gradient-to-r from-border to-transparent" />
                   )}
                   
-                  <div className="relative z-10 flex items-center justify-center w-20 h-20 rounded-full bg-primary text-primary-foreground text-2xl font-bold">
-                    {step.number}
+                  <div className={`relative w-full p-6 rounded-xl bg-gradient-to-br ${step.gradient} shadow-lg group-hover:shadow-xl transition-all duration-300`}>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-white/20 backdrop-blur-sm">
+                        <span className="text-2xl font-bold text-white">{step.number}</span>
+                      </div>
+                      <Icon className="h-8 w-8 text-white/90" />
+                    </div>
+                    
+                    <h3 className="text-xl font-bold text-white mb-2">{step.title}</h3>
+                    <p className="text-sm text-white/90 leading-relaxed">{step.description}</p>
                   </div>
-
-                  <div className="bg-primary/10 p-4 rounded-lg">
-                    <Icon className="h-10 w-10 text-primary" />
-                  </div>
-
-                  <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
                 </div>
               );
             })}
