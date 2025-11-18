@@ -1,0 +1,83 @@
+🎨 UI/Website Prompt for Medical Landing Page (Clean + Well-Spaced Layout)
+
+Design a modern, trustworthy medical technology landing page with a clean, minimal layout. Use a calming healthcare color palette with white background, teal/blue accents, and soft gradients. Keep all elements aligned, evenly spaced, and visually balanced.
+
+🔷 Brand Name
+
+RxDigital
+(Include a simple medical-style logo with a heart rate / ECG line icon.)
+
+🔷 Navbar (Sticky, Top Aligned, Well Spaced)
+
+Navigation items centered and evenly spaced:
+
+Home
+
+Features
+
+How It Works
+
+Pricing
+
+About
+
+Contact
+Right-side CTA button: Request Demo (Rounded pill button, teal background, white text)
+
+🔷 Hero Section (Large, Center Aligned)
+
+Category badge at top:
+● AI-Powered Healthcare Innovation
+(Subtle rounded tag, light teal background)
+
+Main headline (bold, two-tone text):
+Transform Prescriptions
+Into Digital Safety
+
+Subtext paragraph (soft gray, perfectly centered):
+Enterprise-grade AI that converts handwritten prescriptions into accurate digital records while preventing medication errors through advanced LASA safety validation.
+
+Primary CTA button:
+Start Free Trial (Teal background, white text, rounded, shadow)
+
+Secondary button:
+Watch Demo (White background, subtle border, play icon)
+
+Buttons placed side by side, perfectly aligned and equally spaced.
+
+🔷 Visual Style Guidelines
+
+White background with subtle soft gradient (top-right to bottom-left)
+
+Plenty of white space for a premium healthcare feel
+
+Smooth section spacing (no tight clusters)
+
+Use professional medical fonts (e.g., Inter, Poppins, or Source Sans)
+
+Heading text dark gray/black, key words in teal/blue
+
+Rounded corners and lightweight shadows for depth
+
+Smooth hover animations (button lift, subtle color shift)
+
+🔷 Color Palette
+Usage	Color
+Primary	Teal #007C89 or #0A8E75
+Accent	Gradient mix of teal + blue
+Text Dark	#1A1A1A
+Text Soft	#6B7280
+Background	#F7FAFC to #F0F7F9 gradient
+🔷 Overall Tone & Feel
+
+Medical trust, safety, and reliability
+
+Modern AI-driven healthcare technology
+
+Clean, premium, enterprise product
+
+Balanced spacing, no crowded sections
+
+🧩 Output Requirement
+
+Generate as pixel-perfect UI or HTML/React/Tailwind code based on this layout.

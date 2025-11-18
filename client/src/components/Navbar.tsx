@@ -24,39 +24,41 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b bg-background/98 backdrop-blur-md">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className="flex h-20 items-center justify-between gap-8">
           <a
             href="#home"
-            className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-md px-2 py-1"
+            className="flex items-center gap-2.5"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("#home");
             }}
             data-testid="link-logo"
           >
-            <Activity className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold text-foreground">RxDigital</span>
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary">
+              <Activity className="h-6 w-6 text-white" strokeWidth={2.5} />
+            </div>
+            <span className="text-2xl font-bold text-foreground">RxDigital</span>
           </a>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden md:flex items-center justify-center gap-10 flex-1">
             {navLinks.map((link) => (
-              <Button
+              <button
                 key={link.name}
-                variant="ghost"
-                size="sm"
                 onClick={() => scrollToSection(link.href)}
+                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
                 data-testid={`link-nav-${link.name.toLowerCase().replace(" ", "-")}`}
               >
                 {link.name}
-              </Button>
+              </button>
             ))}
           </div>
 
           <div className="flex items-center gap-2">
             <Button
-              className="hidden md:flex"
+              size="lg"
+              className="hidden md:flex px-8 rounded-full bg-primary hover:opacity-90"
               onClick={() => console.log("Request Demo clicked")}
               data-testid="button-request-demo-desktop"
             >
@@ -88,7 +90,7 @@ export default function Navbar() {
                     </Button>
                   ))}
                   <Button
-                    className="mt-4"
+                    className="mt-4 rounded-full"
                     onClick={() => {
                       console.log("Request Demo clicked");
                       setIsOpen(false);
