@@ -67,38 +67,36 @@ export default function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="py-20 md:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/50 to-background" />
-      
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        <div className="flex flex-col gap-16">
-          <div className="text-center flex flex-col gap-6">
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent" data-testid="text-pricing-title">
-              Transparent Pricing
+    <section id="pricing" className="py-24 md:py-32 bg-white">
+      <div className="container mx-auto px-4 md:px-8">
+        <div className="flex flex-col gap-20">
+          <div className="text-center flex flex-col gap-6 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground" data-testid="text-pricing-title">
+              Pricing
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-pricing-subtitle">
+            <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-pricing-subtitle">
               Flexible plans designed to scale with your practice. All plans include HIPAA compliance and enterprise-grade security.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {plans.map((plan) => (
               <Card
                 key={plan.name}
-                className={`flex flex-col border-2 bg-gradient-to-br ${plan.gradient} backdrop-blur-sm transition-all duration-300 ${
-                  plan.highlighted ? "border-primary shadow-2xl shadow-primary/20 scale-105 relative" : "hover-elevate"
+                className={`flex flex-col bg-white transition-all duration-300 ${
+                  plan.highlighted ? "border-2 border-primary shadow-xl relative scale-105" : "border hover-elevate shadow-sm"
                 }`}
                 data-testid={plan.testId}
               >
                 {plan.highlighted && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">
+                    <span className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg">
                       MOST POPULAR
                     </span>
                   </div>
                 )}
                 
-                <CardHeader className="pb-8">
+                <CardHeader className="pb-8 pt-10">
                   <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
                   <CardDescription className="text-base">{plan.description}</CardDescription>
                 </CardHeader>
@@ -106,7 +104,7 @@ export default function PricingSection() {
                 <CardContent className="flex-1 flex flex-col gap-8">
                   <div>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-5xl font-bold bg-gradient-to-br from-foreground to-foreground/80 bg-clip-text text-transparent">{plan.price}</span>
+                      <span className="text-5xl font-bold text-foreground">{plan.price}</span>
                       {plan.period !== "tailored pricing" && <span className="text-muted-foreground text-lg">/{plan.period.split(" ")[1]}</span>}
                     </div>
                     {plan.period === "tailored pricing" && (
@@ -117,8 +115,8 @@ export default function PricingSection() {
                   <div className="flex flex-col gap-3.5">
                     {plan.features.map((feature) => (
                       <div key={feature} className="flex items-start gap-3">
-                        <div className="mt-0.5 p-1 rounded-full bg-secondary/20">
-                          <Check className="h-4 w-4 text-secondary" />
+                        <div className="mt-0.5 p-1 rounded-full bg-primary/10">
+                          <Check className="h-4 w-4 text-primary" />
                         </div>
                         <span className="text-sm text-foreground leading-relaxed">{feature}</span>
                       </div>
@@ -128,9 +126,10 @@ export default function PricingSection() {
 
                 <CardFooter className="pt-4">
                   <Button
-                    className={`w-full text-base py-6 ${
+                    size="lg"
+                    className={`w-full text-base rounded-full ${
                       plan.highlighted 
-                        ? "bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-lg" 
+                        ? "bg-primary hover:opacity-90 shadow-lg" 
                         : ""
                     }`}
                     variant={plan.highlighted ? "default" : "outline"}
@@ -144,8 +143,8 @@ export default function PricingSection() {
             ))}
           </div>
 
-          <div className="text-center pt-8">
-            <p className="text-muted-foreground">
+          <div className="text-center pt-4">
+            <p className="text-muted-foreground text-sm">
               All plans include 14-day free trial • No credit card required • Cancel anytime
             </p>
           </div>

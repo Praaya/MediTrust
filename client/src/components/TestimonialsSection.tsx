@@ -49,41 +49,32 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-muted/50 via-background to-muted/50" />
-      
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        <div className="flex flex-col gap-16">
-          <div className="text-center flex flex-col gap-6">
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent" data-testid="text-testimonials-title">
+    <section className="py-24 md:py-32 bg-gradient-to-b from-[#F7FAFC] to-white">
+      <div className="container mx-auto px-4 md:px-8">
+        <div className="flex flex-col gap-20">
+          <div className="text-center flex flex-col gap-6 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground" data-testid="text-testimonials-title">
               Trusted by Healthcare Leaders
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-testimonials-subtitle">
+            <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-testimonials-subtitle">
               Join thousands of medical professionals transforming prescription safety and efficiency
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {testimonials.map((testimonial) => (
-              <Card key={testimonial.name} className="hover-elevate" data-testid={testimonial.testId}>
-                <CardContent className="p-8 flex flex-col gap-6">
-                  <div className="flex gap-1">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-accent text-accent" />
-                    ))}
-                  </div>
+              <Card key={testimonial.name} className="hover-elevate bg-white border shadow-sm" data-testid={testimonial.testId}>
+                <CardContent className="p-10 flex flex-col gap-6">
+                  <p className="text-muted-foreground leading-relaxed italic">"{testimonial.quote}"</p>
 
-                  <p className="text-muted-foreground italic leading-relaxed">"{testimonial.quote}"</p>
-
-                  <div className="flex items-center gap-4">
-                    <Avatar className="h-12 w-12">
+                  <div className="flex items-center gap-4 pt-4 border-t">
+                    <Avatar className="w-12 h-12">
                       <AvatarImage src={testimonial.image} alt={testimonial.name} />
-                      <AvatarFallback>{testimonial.name.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
+                      <AvatarFallback className="bg-primary/10 text-primary font-semibold">{testimonial.name.split(" ").map((n) => n[0]).join("")}</AvatarFallback>
                     </Avatar>
                     <div>
                       <p className="font-semibold text-foreground">{testimonial.name}</p>
                       <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                      <p className="text-sm text-muted-foreground">{testimonial.hospital}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -92,14 +83,12 @@ export default function TestimonialsSection() {
           </div>
 
           <div className="pt-8">
-            <p className="text-center text-sm font-medium text-muted-foreground mb-8">
-              TRUSTED PARTNERS
-            </p>
-            <div className="flex flex-wrap justify-center items-center gap-8">
+            <p className="text-center text-sm text-muted-foreground mb-8 font-medium">Trusted by leading healthcare organizations</p>
+            <div className="flex flex-wrap justify-center items-center gap-12">
               {partners.map((partner) => (
                 <div
                   key={partner}
-                  className="text-2xl font-bold text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+                  className="px-4 py-2 text-muted-foreground font-semibold text-sm hover:text-primary transition-colors"
                   data-testid={`partner-${partner.toLowerCase().replace(" ", "-")}`}
                 >
                   {partner}
